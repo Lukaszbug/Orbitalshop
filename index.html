@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>GameShop</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    .product {
+      border: 1px solid #334155;
+      padding: 20px;
+      margin: 20px;
+      display: inline-block;
+      border-radius: 10px;
+      width: 200px;
+    }
+    button {
+      background: #22c55e;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    #cart {
+      margin-top: 30px;
+      padding: 20px;
+      border-top: 2px solid #334155;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎮 GameShop</h1>
+
+<div class="product">
+  <h2>Myszka Gamingowa</h2>
+  <p>99 zł</p>
+  <button onclick="addToCart('Myszka', 99)">Dodaj</button>
+</div>
+
+<div class="product">
+  <h2>Klawiatura RGB</h2>
+  <p>199 zł</p>
+  <button onclick="addToCart('Klawiatura', 199)">Dodaj</button>
+</div>
+
+<div id="cart">
+  <h2>🛒 Koszyk</h2>
+  <ul id="cart-items"></ul>
+  <p id="total">Suma: 0 zł</p>
+  <button onclick="order()">Zamów</button>
+</div>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+  cart.push({name, price});
+  renderCart();
+}
+
+function renderCart() {
+  let list = document.getElementById("cart-items");
+  let total = 0;
+  list.innerHTML = "";
+
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.textContent = item.name + " - " + item.price + " zł";
+    list.appendChild(li);
+    total += item.price;
+  });
+
+  document.getElementById("total").textContent = "Suma: " + total + " zł";
+}
+
+function order() {
+  let text = "Zamówienie:\n";
+  cart.forEach(item => {
+    text += item.name + " - " + item.price + " zł\n";
+  });
+
+  alert(text + "\nNapisz do nas na Discord!");
+}
+</script>
+
+</body>
+</html>
